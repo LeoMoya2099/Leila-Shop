@@ -114,6 +114,32 @@ select {
   letter-spacing: 4px;
   margin-top: 40px;
 }
+/* Contenedor para alinear el precio tachado y el actual en la misma línea */
+.gallery-price-container {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+/* Precio original tachado */
+.gallery-original-price {
+  color: #bf1e01;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+/* Precio actual (con descuento o normal) */
+.gallery-price {
+  text-align: center;
+  color: #ffffff !important;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
 
 /* --- NUEVOS ESTILOS PARA CATEGORÍAS Y PRINTS --- */
 .category-nav {

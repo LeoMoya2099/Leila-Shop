@@ -128,9 +128,16 @@ export default function ProductPage() {
 
         {/* Columna derecha de información */}
         <div className="product-info-section">
-          <h1 className="product-title">{Painting.title}</h1>
-          <p className="product-price">${Number(Painting.price).toFixed(2)} USD</p>
+<h1 className="product-title">{Painting.title}</h1>
 
+<div className="product-price-block">
+  {Painting.originalPrice && Number(Painting.originalPrice) > Number(Painting.price) && (
+    <p className="product-original-price">
+      ${Number(Painting.originalPrice).toFixed(2)} USD
+    </p>
+  )}
+  <p className="product-price">${Number(Painting.price).toFixed(2)} USD</p>
+</div>
           <div className="product-details">
             {Painting.size && (
               <p><strong>Size:</strong> {Painting.size}</p>

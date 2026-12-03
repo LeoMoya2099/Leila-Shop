@@ -71,9 +71,18 @@ export default function Gallery() {
               <Link to={`/producto/${Painting.id}`}>
                 <img src={Painting.imageUrl} alt={Painting.title} style={{ cursor: 'pointer' }} />
               </Link>
-              <h3 className="gallery-title">{Painting.title}</h3>
-              <p className="gallery-price">${Painting.price.toFixed(2)}</p>
-              {Painting.soldOut && <p className="gallery-sold-out">Sold out</p>}
+<h3 className="gallery-title">{Painting.title}</h3>
+<div className="gallery-price-container">
+  {Painting.originalPrice && Number(Painting.originalPrice) > Number(Painting.price) && (
+    <span className="gallery-original-price">
+      ${Number(Painting.originalPrice).toFixed(2)}
+    </span>
+  )}
+  <span className="gallery-price">
+    ${Number(Painting.price).toFixed(2)}
+  </span>
+</div>
+{Painting.soldOut && <p className="gallery-sold-out">Sold out</p>}
             </div>
           ))}
         </div>
@@ -91,9 +100,19 @@ export default function Gallery() {
                 <Link to={`/producto/${print.id}`}>
                   <img src={print.imageUrl} alt={print.title} style={{ cursor: 'pointer' }} />
                 </Link>
+                
                 <h3 className="gallery-title">{print.title}</h3>
-                <p className="gallery-price">${print.price.toFixed(2)}</p>
-                {print.soldOut && <p className="gallery-sold-out">Sold out</p>}
+<div className="gallery-price-container">
+  {print.originalPrice && Number(print.originalPrice) > Number(print.price) && (
+    <span className="gallery-original-price">
+      ${Number(print.originalPrice).toFixed(2)}
+    </span>
+  )}
+  <span className="gallery-price">
+    ${Number(print.price).toFixed(2)}
+  </span>
+</div>
+{print.soldOut && <p className="gallery-sold-out">Sold out</p>}
               </div>
             ))}
           </div>
